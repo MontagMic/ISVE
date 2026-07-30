@@ -1,0 +1,19 @@
+[versions]
+lwjgl = "3.4.1"
+joml = "1.10.8"
+fastutil = "8.5.15"
+zstd = "1.5.7-1"
+junit-jupiter = "6.0.1"
+
+[libraries]
+lwjgl-bom = { module = "org.lwjgl:lwjgl-bom", version.ref = "lwjgl" }
+lwjgl-core = { module = "org.lwjgl:lwjgl" }
+lwjgl-glfw = { module = "org.lwjgl:lwjgl-glfw" }
+lwjgl-vulkan = { module = "org.lwjgl:lwjgl-vulkan" }
+lwjgl-stb = { module = "org.lwjgl:lwjgl-stb" }
+
+joml = { module = "org.joml:joml", version.ref = "joml" }
+fastutil = { module = "it.unimi.dsi:fastutil", version.ref = "fastutil" }
+zstd = { module = "com.github.luben:zstd-jni", version.ref = "zstd" }
+
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter", version.ref = "junit-jupiter" }

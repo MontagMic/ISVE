@@ -1,0 +1,66 @@
+#version 430
+
+layout(local_size_x = 256) in;
+
+struct SectionData {
+    vec4 bboxMin;  // xyz = AABB min, w = vertexOffset
+    vec4 bboxMax;  // xyz = AABB max, w = vertexCount
+};
+
+struct DrawArraysIndirectCommand {
+    uint count;
+    uint instanceCount;
+    uint first;
+    uint baseInstance;
+};
+
+layout(std430, binding = 0) readonly buffer SectionBuffer {
+    SectionData sections[];
+};
+
+layout(std430, binding = 1) writeonly buffer DrawCommandBuffer {
+    DrawArraysIndirectCommand commands[];
+};
+
+uniform mat4 viewProjection;
+
+void main() {
+    uint idx = gl_GlobalInvocationID.x;
+    if (idx >= sections.length()) return;
+
+    SectionData s = sections[idx];
+    uint vOffset = uint(s.bboxMin.w);
+    uint vCount = uint(s.bboxMax.w);
+
+    vec3 center = (s.bboxMin.xyz + s.bboxMax.xyz) * 0.5;
+    vec3 extent = (s.bboxMax.xyz - s.bboxMin.xyz) * 0.5;
+
+    vec4 cp = viewProjection * vec4(center, 1.0);
+
+    float r = extent.x * abs(viewProjection[0][0]) +
+              extent.y * abs(viewProjection[1][0]) +
+              extent.z * abs(viewProjection[2][0]);
+    float g = extent.x * abs(viewProjection[0][1]) +
+              extent.y * abs(viewProjection[1][1]) +
+              extent.z * abs(viewProjection[2][1]);
+    float b = extent.x * abs(viewProjection[0][2]) +
+              extent.y * abs(viewProjection[1][2]) +
+              extent.z * abs(viewProjection[2][2]);
+    float a = abs(cp.w) + 1.0;
+
+    bool visible = cp.x + r > -a && cp.x - r < a &&
+                   cp.y + g > -a && cp.y - g < a &&
+                   cp.z + b > -a && cp.z - b < a &&
+                   cp.w > 0.0;
+
+    if (visible) {
+        commands[idx].count = vCount;
+        commands[idx].instanceCount = 1;
+        commands[idx].first = vOffset;
+    } else {
+        commands[idx].count = 0;
+        commands[idx].instanceCount = 0;
+        commands[idx].first = 0;
+    }
+    commands[idx].baseInstance = 0u;
+}

@@ -1,0 +1,9 @@
+{
+  "customCommands": [
+    {
+      "name": "start",
+      "description": "Session nach Compaction/Neustart beginnen. Lädt Handoff.md + TODOS.md.",
+      "command": "Lies AGENTS.md und folge den Anweisungen."
+    }
+  ]
+}

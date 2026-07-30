@@ -1,0 +1,19 @@
+plugins {
+    id 'java-library'
+    id 'application'
+}
+
+application {
+    mainClass = 'isve.server.Server'
+}
+
+dependencies {
+    implementation project(':api')
+    implementation project(':core')
+
+    implementation libs.fastutil
+    implementation libs.zstd
+
+    testImplementation libs.junit.jupiter
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}

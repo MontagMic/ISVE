@@ -1,0 +1,30 @@
+plugins {
+    id 'java-library'
+    id 'application'
+}
+
+application {
+    mainClass = 'isve.Engine'
+}
+
+dependencies {
+    implementation project(':api')
+
+    implementation platform(libs.lwjgl.bom)
+    implementation libs.lwjgl.core
+    implementation libs.lwjgl.glfw
+    implementation libs.lwjgl.vulkan
+    implementation libs.lwjgl.stb
+
+    runtimeOnly "org.lwjgl:lwjgl::natives-linux"
+    runtimeOnly "org.lwjgl:lwjgl-glfw::natives-linux"
+    runtimeOnly "org.lwjgl:lwjgl-vulkan::natives-linux"
+    runtimeOnly "org.lwjgl:lwjgl-stb::natives-linux"
+
+    implementation libs.joml
+    implementation libs.fastutil
+    implementation libs.zstd
+
+    testImplementation libs.junit.jupiter
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
